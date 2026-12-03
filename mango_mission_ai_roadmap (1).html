@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mango Mission | Zero to AI Engineer</title>
+<style>
+:root{--mango:#FFC928;--mango-light:#FFF4C7;--orange:#FF9F1C;--leaf:#347A43;--leaf-light:#E5F4E4;--cream:#FFFDF6;--ink:#253229;--muted:#778078;--line:#E9E8DC;--white:#fff;--blue:#3C69B2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{position:relative;padding:44px 0 55px;background:linear-gradient(135deg,#fff6d4 0%,#ffefad 62%,#ffe17a 100%);overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 22px;max-width:1080px;margin:auto}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:19px}.logo span{color:var(--leaf)}
+.navlinks{display:flex;gap:20px}.navlinks a{color:#566052;text-decoration:none;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--leaf)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;max-width:1080px;margin:auto;padding:22px}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
+h1{font-size:clamp(38px,6vw,67px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 18px;max-width:620px}
+h1 em{font-style:normal;color:var(--leaf);position:relative}
+.hero p{max-width:560px;color:#606b5c;font-size:17px;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--leaf);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #347a432c}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero-art{height:290px;position:relative;display:flex;align-items:center;justify-content:center}
+.sun{position:absolute;width:230px;height:230px;border-radius:50%;background:#ffd84f;opacity:.6;animation:pulse 5s ease-in-out infinite}
+.mango{position:relative;width:170px;height:210px;border-radius:58% 42% 56% 44% / 42% 48% 52% 58%;background:linear-gradient(145deg,#ffe65b 5%,#ffc928 50%,#ff9f1c 100%);transform:rotate(-23deg);box-shadow:inset -16px -15px 20px #e77c1640,0 25px 40px #bb8b2430;animation:float 4.2s ease-in-out infinite}
+.mango:before{content:"";position:absolute;width:72px;height:34px;background:linear-gradient(135deg,#4f9855,#347a43);border-radius:100% 0 100% 0;top:-16px;right:9px;transform:rotate(-22deg)}
+.spark{position:absolute;font-size:27px;color:var(--orange);animation:twinkle 3s infinite}.s1{top:34px;left:20%}.s2{right:12%;top:65px;animation-delay:1s}.s3{bottom:34px;right:22%;animation-delay:1.6s}.floatlabel{position:absolute;background:#fff;border:1px solid #f2e5b8;padding:8px 13px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 7px 20px #a67d1b12;animation:float 5s ease-in-out infinite}.l1{left:2%;bottom:28px}.l2{right:0;top:20px;animation-delay:1s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-23deg)}50%{transform:translateY(-13px) rotate(-19deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+main{padding:45px 0 70px}.section{margin:0 0 58px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.sectionhead h2{font-size:29px;letter-spacing:-.04em;line-height:1.2;margin:0}.sectionhead p{margin:7px 0 0;color:var(--muted);font-size:14px}.tiny{font-size:12px;color:var(--muted)}
+.weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center;cursor:pointer;transition:.2s;min-height:110px}.day:hover{transform:translateY(-4px);border-color:#e8c34b}.day.active{background:var(--mango-light);border:2px solid var(--mango);padding:12px 7px}.day b{display:block;font-size:12px}.day .emoji{font-size:24px;display:block;margin:8px 0}.day small{font-size:10px;color:var(--muted)}
+.session{margin-top:17px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;min-height:145px}.session h3{margin:0 0 7px;font-size:21px}.session p{margin:0;color:var(--muted);font-size:14px}.session .time{background:var(--mango-light);border-radius:12px;padding:11px 14px;font-weight:900;font-size:13px;white-space:nowrap}
+.progressbox{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.progressrow{display:flex;justify-content:space-between;align-items:center;gap:15px}.bar{height:10px;background:#f1f0e6;border-radius:99px;overflow:hidden;margin:15px 0 8px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango),var(--orange));border-radius:99px;transition:width .5s}.tasklist{display:grid;gap:10px;margin-top:17px}.task{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.task input{accent-color:var(--leaf);width:18px;height:18px;margin-top:3px}.task label{cursor:pointer;flex:1}.task small{display:block;color:var(--muted);font-size:12px}.task.done label{text-decoration:line-through;color:#9aa29a}
+.stagegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stage{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;transition:transform .2s}.stage:hover{transform:translateY(-4px)}.stage .num{width:37px;height:37px;border-radius:12px;background:var(--mango-light);display:grid;place-items:center;font-weight:900;margin-bottom:13px}.stage h3{margin:0 0 7px;font-size:17px}.stage p{font-size:13px;color:var(--muted);margin:0}.stage .duration{font-size:11px;font-weight:900;color:var(--leaf);display:block;margin-top:13px}
+.resources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.resource{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.resource .icon{width:43px;height:43px;display:grid;place-items:center;background:#fff1c0;border-radius:12px;font-size:21px;flex-shrink:0}.resource strong{display:block;font-size:14px}.resource small{display:block;color:var(--muted);font-size:12px}.resource a{font-size:12px;color:var(--leaf);text-decoration:none;font-weight:900}
+.projectrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.project{background:var(--leaf-light);border-radius:15px;padding:17px}.project .emoji{font-size:24px}.project h3{font-size:14px;margin:7px 0}.project p{font-size:12px;color:#647565;margin:0}
+footer{background:#23362a;color:#e7f0e5;padding:32px 0;font-size:13px}.footerinner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footerinner p{color:#b8cbb9;margin:5px 0}
+.toast{position:fixed;bottom:20px;right:20px;background:#253229;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px #0002;transform:translateY(120%);transition:.3s;z-index:20}.toast.show{transform:translateY(0)}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:10px}.hero-art{height:240px;max-width:430px;width:100%;margin:auto}.navlinks{gap:10px}.navlinks a{font-size:11px}.weekgrid{grid-template-columns:repeat(4,1fr)}.stagegrid{grid-template-columns:1fr 1fr}.projectrow{grid-template-columns:1fr 1fr}.resources{grid-template-columns:1fr}.sectionhead{display:block}.session{grid-template-columns:1fr}.session .time{justify-self:start}.footerinner{display:block}}
+@media(max-width:440px){.stagegrid{grid-template-columns:1fr}.weekgrid{grid-template-columns:repeat(3,1fr)}.navlinks a:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Mango<span>Mission</span> 🥭</div><div class="navlinks"><a href="#timetable">Timetable</a><a href="#progress">My progress</a><a href="#roadmap">Roadmap</a><a href="#learn">Learn</a></div></nav>
+<header><div class="hero">
+<div><div class="eyebrow">Your future, one small step at a time</div><h1>From zero to<br><em>AI Engineer.</em></h1><p>No coding experience? Perfect. Start at the beginning, follow your weekly study plan, and grow your skills one lesson at a time.</p><a class="btn" href="#timetable">Let's start learning <span>→</span></a> <a class="btn secondary" href="#roadmap">Explore roadmap</a></div>
+<div class="hero-art" aria-label="Floating mango illustration"><div class="sun"></div><div class="mango"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="floatlabel l1">🌱 Beginner today</div><div class="floatlabel l2">🚀 AI Engineer someday</div></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="timetable"><div class="sectionhead"><div><h2>Your weekly learning rhythm</h2><p>Tap a day to see its focus. Keep it light, steady and hands-on.</p></div><span class="tiny">90 min/day · 6 study days</span></div>
+<div class="weekgrid" id="days">
+<button class="day active" data-day="0"><b>MON</b><span class="emoji">🐣</span><small>Learn new</small></button>
+<button class="day" data-day="1"><b>TUE</b><span class="emoji">⌨️</span><small>Code along</small></button>
+<button class="day" data-day="2"><b>WED</b><span class="emoji">🧩</span><small>Practice</small></button>
+<button class="day" data-day="3"><b>THU</b><span class="emoji">💡</span><small>Try more</small></button>
+<button class="day" data-day="4"><b>FRI</b><span class="emoji">🔁</span><small>Revise</small></button>
+<button class="day" data-day="5"><b>SAT</b><span class="emoji">🛠️</span><small>Mini project</small></button>
+<button class="day" data-day="6"><b>SUN</b><span class="emoji">🌴</span><small>Rest day</small></button>
+</div>
+<div class="session" id="session"><div><h3>Monday · Learn something new</h3><p>Watch one beginner lesson, pause to take notes, then explain the idea in your own words. Today's goal: understand one small concept.</p></div><div class="time">⏱ 25 learn · 50 practice · 15 recap</div></div>
+</section>
+<section class="section" id="progress"><div class="sectionhead"><div><h2>Today's little wins</h2><p>Check off tasks as you finish. Your progress bar grows with you.</p></div><span class="tiny" id="count">0 of 4 done</span></div>
+<div class="progressbox"><div class="progressrow"><strong>Daily mission</strong><span id="percent">0%</span></div><div class="bar"><span id="fill"></span></div><div class="tiny">A little learning every day adds up. 🌼</div>
+<div class="tasklist">
+<div class="task"><input type="checkbox" id="t1"><label for="t1">Watch one short lesson<small>Pause, rewind and take simple notes.</small></label></div>
+<div class="task"><input type="checkbox" id="t2"><label for="t2">Type the code yourself<small>Don't just copy—try changing something.</small></label></div>
+<div class="task"><input type="checkbox" id="t3"><label for="t3">Solve 2 practice questions<small>Try first, then check hints or answers.</small></label></div>
+<div class="task"><input type="checkbox" id="t4"><label for="t4">Write today's learning log<small>What did I learn? What confused me? What's next?</small></label></div>
+</div></div></section>
+<section class="section" id="roadmap"><div class="sectionhead"><div><h2>Your journey, in bite-size stages</h2><p>Learn the foundations first. AI comes later—and that's a good thing.</p></div></div>
+<div class="stagegrid">
+<div class="stage"><div class="num">01</div><h3>🐤 Python from zero</h3><p>Computer basics, print, variables, input, conditions, loops and functions. Build tiny programs.</p><span class="duration">Months 1–3</span></div>
+<div class="stage"><div class="num">02</div><h3>🧰 Software basics</h3><p>OOP, debugging, Git/GitHub, HTML/CSS, SQL, JSON, APIs and a beginner backend.</p><span class="duration">Months 4–6</span></div>
+<div class="stage"><div class="num">03</div><h3>📊 Maths & data</h3><p>Algebra, functions, vectors, probability, statistics, NumPy and Pandas.</p><span class="duration">Months 7–9</span></div>
+<div class="stage"><div class="num">04</div><h3>🤖 Machine learning</h3><p>Regression, classification, training/testing, model metrics and scikit-learn.</p><span class="duration">Months 10–12</span></div>
+<div class="stage"><div class="num">05</div><h3>🧠 Deep learning</h3><p>Neural networks, tensors, PyTorch, training loops and transformer basics.</p><span class="duration">Months 13–15</span></div>
+<div class="stage"><div class="num">06</div><h3>✨ Generative AI</h3><p>LLMs, APIs, prompting, embeddings, RAG, vector search and AI application design.</p><span class="duration">Months 16–18</span></div>
+<div class="stage"><div class="num">07</div><h3>🦾 AI agents</h3><p>Tool calling, agent workflows, MCP concepts, evaluation, reliability and safety.</p><span class="duration">Months 19–21</span></div>
+<div class="stage"><div class="num">08</div><h3>🚀 Ship & showcase</h3><p>Docker, deployment, monitoring, portfolio projects, internship and interview prep.</p><span class="duration">Months 22–24</span></div>
+<div class="stage"><div class="num">🎓</div><h3>Diploma → B.Tech</h3><p>Use college classes as your core foundation. Build projects alongside the 3-year Diploma and eligible B.Tech pathway.</p><span class="duration">Education pathway</span></div>
+</div></section>
+<section class="section" id="learn"><div class="sectionhead"><div><h2>Friendly places to learn</h2><p>Pick one course for your current stage. Bookmark these for later.</p></div><span class="tiny">YouTube + free practice</span></div>
+<div class="resources">
+<div class="resource"><div class="icon">🐍</div><div><strong>Programming with Mosh</strong><small>Beginner Python in clear English</small><a href="https://www.youtube.com/@programmingwithmosh" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">🇮🇳</div><div><strong>CodeWithHarry</strong><small>Python lessons in Hindi</small><a href="https://www.youtube.com/@CodeWithHarry" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">🎥</div><div><strong>freeCodeCamp.org</strong><small>Full free courses: Python, web, SQL, AI</small><a href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">➗</div><div><strong>Khan Academy</strong><small>Maths foundations and statistics</small><a href="https://www.youtube.com/@khanacademy" target="_blank" rel="noopener">Learn maths ↗</a></div></div>
+<div class="resource"><div class="icon">📐</div><div><strong>3Blue1Brown</strong><small>Visual maths and neural networks</small><a href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">📈</div><div><strong>StatQuest</strong><small>Statistics and machine learning</small><a href="https://www.youtube.com/@statquest" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">🧑‍🎓</div><div><strong>Harvard CS50 AI</strong><small>Challenging course after Python basics</small><a href="https://cs50.harvard.edu/ai/" target="_blank" rel="noopener">Open course ↗</a></div></div>
+<div class="resource"><div class="icon">🧠</div><div><strong>Andrej Karpathy</strong><small>Neural nets and language models by coding</small><a href="https://www.youtube.com/@AndrejKarpathy" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">🤗</div><div><strong>Hugging Face</strong><small>Transformers, datasets and open models</small><a href="https://www.youtube.com/@huggingface" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+<div class="resource"><div class="icon">🔥</div><div><strong>PyTorch Official</strong><small>Deep learning framework tutorials</small><a href="https://www.youtube.com/@PyTorch" target="_blank" rel="noopener">Watch channel ↗</a></div></div>
+</div></section>
+<section class="section"><div class="sectionhead"><div><h2>Build little things as you learn</h2><p>Projects make the lessons stick. Start tiny, then grow.</p></div></div>
+<div class="projectrow"><div class="project"><span class="emoji">🧮</span><h3>Calculator</h3><p>Variables, input, operators and conditions.</p></div><div class="project"><span class="emoji">🎯</span><h3>Quiz game</h3><p>Loops, lists, functions and score logic.</p></div><div class="project"><span class="emoji">📒</span><h3>Expense tracker</h3><p>Collections, files and data handling.</p></div><div class="project"><span class="emoji">💬</span><h3>AI study helper</h3><p>Later: API, RAG, backend and evaluation.</p></div></div></section>
+<div class="bluebox" style="background:#fff8df;border-color:#f3e2a5"><strong>🌱 Remember</strong><p style="margin:5px 0 0">You don't need to know AI today. Today, just learn one tiny thing about coding. Your diploma and B.Tech will build the academic foundation; your projects and practice will grow your engineering skills. Check official Gujarat ACPC rules for diploma-to-degree eligibility when admissions approach.</p><p><a href="https://gujacpc.admissions.nic.in/diploma-to-degree/" target="_blank" rel="noopener" style="color:var(--leaf);font-weight:800">Gujarat ACPC admission portal ↗</a></p></div>
+</main>
+<footer><div class="wrap footerinner"><div><strong>Mango Mission 🥭</strong><p>A cheerful roadmap from beginner to AI Engineer.</p></div><div>Learn at your pace · Build with curiosity · Keep growing 🌿</div></div></footer>
+<div class="toast" id="toast">🥭 Nice work! Keep growing.</div>
+<script>
+const dayData=[
+["Monday · Learn something new","Watch one beginner lesson, pause to take notes, then explain the idea in your own words. Today's goal: understand one small concept.","⏱ 25 learn · 50 practice · 15 recap"],
+["Tuesday · Code along","Re-type yesterday's examples without copy-paste. Change values, test different inputs and see what happens.","⌨️ 15 recap · 60 code · 15 notes"],
+["Wednesday · Practice day","Solve small exercises. Try independently first, then use a hint. Make mistakes—debugging is part of learning.","🧩 15 warm-up · 60 practice · 15 review"],
+["Thursday · Try a new twist","Use what you learned in a slightly different problem. Ask: can I make this program more useful or simpler?","💡 20 lesson · 55 build · 15 recap"],
+["Friday · Revise & tidy up","Review your week's notes, fix errors, explain concepts out loud and organize your code folders.","🔁 30 revise · 45 debug · 15 log"],
+["Saturday · Mini-project day","Build a tiny project using this week's concepts. Finish a small working version instead of chasing perfection.","🛠️ 10 plan · 70 build · 10 celebrate"],
+["Sunday · Rest & recharge","Take a break. Optional: watch an inspiring tech video or plan next week. Rest helps learning stick.","🌴 Rest is part of the plan"]
+];
+document.querySelectorAll(".day").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".day").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+ const d=dayData[Number(btn.dataset.day)];document.getElementById("session").innerHTML=`<div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="time">${d[2]}</div>`;
+}));
+const boxes=[...document.querySelectorAll(".task input")];
+function update(){let n=boxes.filter(b=>b.checked).length;document.getElementById("count").textContent=`${n} of 4 done`;document.getElementById("percent").textContent=`${n*25}%`;document.getElementById("fill").style.width=`${n*25}%`;boxes.forEach(b=>b.closest(".task").classList.toggle("done",b.checked));if(n===4){let t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}}
+boxes.forEach(b=>b.addEventListener("change",update));
+</script>
+</body>
+</html>
